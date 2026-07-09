@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 1.3 · De Knowles al Presente · GLI</title>
+<style>
+    /* Paleta Corporativa: Navy Blue, White, Silver */
+    :root {
+        --gli-navy: #0b2545;
+        --gli-navy-light: #134074;
+        --gli-silver: #8d99ae;
+        --gli-silver-light: #e2e8f0;
+        --gli-white: #ffffff;
+        --gli-bg: #f8fafc;
+        --gli-text: #1d2d44;
+        --gli-accent: #2b6cb0;
+        --gli-gold: #b08d57;
+        --gli-green: #1e8e3e;
+        --gli-red: #d93025;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--gli-bg);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* Barra de progreso de lectura */
+    .gli-progress-track {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--gli-silver-light);
+        z-index: 999;
+    }
+    .gli-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--gli-navy-light), var(--gli-gold));
+        transition: width 0.1s linear;
+    }
+
+    .gli-wrapper {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: var(--gli-text);
+        max-width: 900px;
+        margin: 0 auto;
+        background: var(--gli-bg);
+        border: 1px solid var(--gli-silver-light);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(11, 37, 69, 0.1);
+    }
+
+    .gli-header {
+        background: linear-gradient(135deg, var(--gli-navy) 0%, var(--gli-navy-light) 100%);
+        color: var(--gli-white);
+        padding: 40px;
+        text-align: center;
+        border-bottom: 4px solid var(--gli-silver);
+        position: relative;
+    }
+
+    .gli-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .gli-header p {
+        margin: 10px 0 0 0;
+        color: var(--gli-silver-light);
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .gli-meta-bar {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    .gli-meta-chip {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.25);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        color: var(--gli-silver-light);
+    }
+
+    .gli-content {
+        padding: 40px;
+    }
+
+    .gli-intro {
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 40px;
+        text-align: justify;
+        padding-left: 20px;
+        border-left: 4px solid var(--gli-navy-light);
+    }
+
+    .gli-section-title {
+        color: var(--gli-navy);
+        border-bottom: 2px solid var(--gli-silver-light);
+        padding-bottom: 10px;
+        margin: 50px 0 20px 0;
+        font-size: 22px;
+    }
+    .gli-section-title.first { margin-top: 0; }
+
+    .gli-eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gli-gold);
+        margin-bottom: 6px;
+    }
+
+    .gli-body-text {
+        font-size: 16px;
+        line-height: 1.75;
+        text-align: justify;
+        margin-bottom: 18px;
+    }
+
+    .gli-body-text strong { color: var(--gli-navy); }
+
+    .gli-pullquote {
+        font-size: 19px;
+        font-style: italic;
+        color: var(--gli-navy);
+        border-left: 4px solid var(--gli-gold);
+        padding: 10px 20px;
+        margin: 30px 0;
+        background: rgba(176, 141, 87, 0.06);
+    }
+
+    /* Principios detallados (acordeón) */
+    .gli-principle-block {
+        background: var(--gli-white);
+        border: 1px solid var(--gli-silver-light);
+        border-left: 5px solid var(--gli-navy-light);
+        border-radius: 8px;
+        padding: 22px 25px;
+        margin-bottom: 18px;
+    }
+    .gli-principle-block h4 {
+        margin: 0 0 8px 0;
+        color: var(--gli-navy);
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .gli-principle-block .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--gli-navy);
+        color: var(--gli-white);
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+    .gli-principle-block p {
+        font-size: 15px;
+        line-height: 1.7;
+        text-align: justify;
+        margin: 0;
+        color: var(--gli-text);
+    }
+    .gli-principle-block .contextos {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--gli-silver-light);
+        font-size: 13.5px;
+        color: var(--gli-navy-light);
+    }
+
+    /* Interactive Grid - Flip Cards */
+    .gli-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 20px;
+    }
+
+    .gli-flip-card {
+        background-color: transparent;
+        height: 260px;
+        perspective: 1000px;
+    }
+
+    .gli-flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .gli-flip-card:hover .gli-flip-card-inner,
+    .gli-flip-card.flipped .gli-flip-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .gli-flip-card-front, .gli-flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 10px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .gli-flip-card-front {
+        background-color: var(--gli-white);
+        border: 2px solid var(--gli-silver-light);
+        color: var(--gli-navy);
+    }
+
+    .gli-flip-card-front h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: var(--gli-navy);
+    }
+
+    .gli-flip-card-front .icon {
+        font-size: 32px;
+        color: var(--gli-silver);
+        margin-bottom: 15px;
+    }
+
+    .gli-flip-card-front span {
+        font-size: 13px;
+        color: var(--gli-silver);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 15px;
+        display: inline-block;
+        border: 1px solid var(--gli-silver);
+        padding: 4px 10px;
+        border-radius: 20px;
+    }
+
+    .gli-flip-card-back {
+        background-color: var(--gli-navy);
+        color: var(--gli-white);
+        transform: rotateY(180deg);
+        text-align: left;
+        align-items: flex-start;
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+
+    .gli-flip-card-back h4 {
+        margin: 0 0 10px 0;
+        color: var(--gli-silver-light);
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    .gli-flip-card-back p {
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0 0 15px 0;
+    }
+
+    .gli-flip-card-back .example {
+        background: rgba(255,255,255,0.1);
+        padding: 10px;
+        border-left: 3px solid var(--gli-silver);
+        font-size: 13px;
+        border-radius: 0 4px 4px 0;
+    }
+
+    .gli-hint {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--gli-silver);
+        margin: -6px 0 40px 0;
+    }
+
+    /* Quiz Section (JS-powered) */
+    .gli-quiz-section {
+        background: var(--gli-white);
+        padding: 35px;
+        border-radius: 10px;
+        border: 1px solid var(--gli-silver-light);
+        margin-bottom: 50px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        position: relative;
+    }
+
+    .gli-quiz-section h2 {
+        color: var(--gli-navy);
+        margin-top: 0;
+        border-bottom: 2px solid var(--gli-silver-light);
+        padding-bottom: 10px;
+        margin-bottom: 8px;
+    }
+
+    .gli-quiz-sub {
+        font-size: 13px;
+        color: var(--gli-silver);
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .gli-question {
+        margin-bottom: 25px;
+    }
+
+    .gli-question:last-child { margin-bottom: 0; }
+
+    .gli-question p.q-text {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .gli-quiz-label {
+        display: block;
+        padding: 12px 20px;
+        background: var(--gli-bg);
+        border: 1px solid var(--gli-silver-light);
+        border-radius: 6px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 15px;
+    }
+
+    .gli-quiz-label:hover {
+        background: var(--gli-silver-light);
+        border-color: var(--gli-silver);
+    }
+
+    .gli-quiz-label.correct {
+        background: #e6f4ea;
+        color: #137333;
+        border-color: var(--gli-green);
+        font-weight: 600;
+    }
+    .gli-quiz-label.incorrect {
+        background: #fce8e6;
+        color: #c5221f;
+        border-color: var(--gli-red);
+    }
+    .gli-quiz-label.disabled {
+        pointer-events: none;
+        opacity: 0.85;
+    }
+
+    .gli-feedback {
+        display: none;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 10px;
+        font-size: 14px;
+        animation: fadeIn 0.4s ease;
+    }
+    .gli-feedback.show { display: block; }
+    .gli-feedback.correct {
+        background-color: #e6f4ea;
+        color: #137333;
+        border-left: 4px solid #1e8e3e;
+    }
+    .gli-feedback.incorrect {
+        background-color: #fce8e6;
+        color: #c5221f;
+        border-left: 4px solid #d93025;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gli-score-badge {
+        position: absolute;
+        top: 35px;
+        right: 35px;
+        background: var(--gli-navy);
+        color: var(--gli-white);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 600px) {
+        .gli-score-badge { position: static; display: inline-block; margin-bottom: 12px; }
+    }
+
+    /* Mitos */
+    .gli-myth-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+    .gli-myth-card {
+        background: var(--gli-white);
+        border: 1px solid var(--gli-silver-light);
+        border-radius: 8px;
+        padding: 20px;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gli-myth-card.revealed {
+        border-color: var(--gli-gold);
+        box-shadow: 0 6px 16px rgba(11, 37, 69, 0.08);
+    }
+    .gli-myth-card .myth-tag {
+        display: inline-block;
+        background: #fce8e6;
+        color: var(--gli-red);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+    .gli-myth-card .real-tag {
+        display: inline-block;
+        background: #e6f4ea;
+        color: var(--gli-green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 12px;
+        margin: 10px 0 6px 0;
+    }
+    .gli-myth-card p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+    }
+    .gli-myth-reveal-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: 1px dashed var(--gli-silver);
+        color: var(--gli-navy-light);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 12px;
+        transition: all 0.2s ease;
+        font-family: inherit;
+    }
+    .gli-myth-reveal-btn:hover {
+        background: var(--gli-bg);
+        border-color: var(--gli-navy-light);
+    }
+    .gli-myth-card.revealed .gli-myth-reveal-btn {
+        display: none;
+    }
+    .gli-myth-reality {
+        display: none;
+        margin-top: 4px;
+        animation: gliFadeDown 0.35s ease;
+    }
+    .gli-myth-card.revealed .gli-myth-reality {
+        display: block;
+    }
+    @keyframes gliFadeDown {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Table */
+    .gli-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .gli-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        background: var(--gli-white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .gli-table th {
+        background: var(--gli-navy);
+        color: var(--gli-white);
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .gli-table td {
+        padding: 15px;
+        border-bottom: 1px solid var(--gli-silver-light);
+        color: var(--gli-text);
+        font-size: 14.5px;
+    }
+
+    .gli-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .gli-table tr:hover td {
+        background-color: var(--gli-bg);
+    }
+
+    .highlight-cell {
+        font-weight: 600;
+        color: var(--gli-navy-light);
+    }
+
+    /* Contextos de aplicación — acordeón */
+    .gli-context-accordion {
+        margin-bottom: 20px;
+        border: 1px solid var(--gli-silver-light);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--gli-white);
+    }
+    .gli-context-item {
+        border-bottom: 1px solid var(--gli-silver-light);
+    }
+    .gli-context-item:last-child {
+        border-bottom: none;
+    }
+    .gli-context-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+    .gli-context-head:hover {
+        background: var(--gli-bg);
+    }
+    .gli-context-item.open .gli-context-head {
+        background: var(--gli-navy);
+    }
+    .gli-context-item.open .gli-context-head h5,
+    .gli-context-item.open .gli-context-head .gli-context-toggle {
+        color: var(--gli-white);
+    }
+    .gli-context-icon {
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+    .gli-context-head h5 {
+        margin: 0;
+        font-size: 15px;
+        color: var(--gli-navy);
+        flex-grow: 1;
+    }
+    .gli-context-toggle {
+        font-size: 18px;
+        color: var(--gli-silver);
+        font-weight: 300;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+    }
+    .gli-context-item.open .gli-context-toggle {
+        transform: rotate(45deg);
+    }
+    .gli-context-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        background: var(--gli-bg);
+    }
+    .gli-context-item.open .gli-context-body {
+        max-height: 200px;
+        padding: 16px 20px 20px 56px;
+    }
+    .gli-context-body p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--gli-text);
+    }
+
+    /* Interactive final CTA */
+    .gli-cta {
+        background: linear-gradient(135deg, var(--gli-silver-light) 0%, #ffffff 100%);
+        padding: 35px;
+        border-radius: 10px;
+        border: 1px solid var(--gli-silver);
+    }
+
+    .gli-cta h3 {
+        color: var(--gli-navy);
+        margin-top: 0;
+        text-align: center;
+    }
+    .gli-cta > p.lead {
+        text-align: center;
+        font-size: 15px;
+        color: var(--gli-text);
+        max-width: 620px;
+        margin: 0 auto 25px auto;
+    }
+
+    .gli-diag-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    .gli-diag-btn {
+        background: var(--gli-white);
+        border: 1.5px solid var(--gli-navy-light);
+        color: var(--gli-navy);
+        padding: 10px 16px;
+        border-radius: 20px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .gli-diag-btn:hover {
+        background: var(--gli-navy-light);
+        color: var(--gli-white);
+    }
+    .gli-diag-btn.active {
+        background: var(--gli-navy);
+        color: var(--gli-white);
+        border-color: var(--gli-navy);
+    }
+    .gli-diag-btn.visited::after {
+        content: " ✓";
+        color: var(--gli-gold);
+        font-weight: 700;
+    }
+    .gli-diag-btn.active.visited::after {
+        color: var(--gli-silver-light);
+    }
+
+    .gli-diag-panel {
+        display: none;
+        background: var(--gli-navy);
+        color: var(--gli-white);
+        border-radius: 8px;
+        padding: 22px;
+        margin-bottom: 25px;
+        animation: fadeIn 0.4s ease;
+    }
+    .gli-diag-panel.show { display: block; }
+    .gli-diag-panel h4 { margin: 0 0 8px 0; color: var(--gli-gold); font-size: 15px; }
+    .gli-diag-panel p { margin: 0; font-size: 14.5px; line-height: 1.65; }
+
+    .gli-diag-placeholder {
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--gli-silver);
+        font-style: italic;
+        margin-bottom: 25px;
+    }
+
+    .gli-reflection {
+        background: var(--gli-white);
+        border: 1px solid var(--gli-silver-light);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 22px;
+    }
+    .gli-reflection label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--gli-navy);
+        margin-bottom: 10px;
+    }
+    .gli-reflection textarea {
+        width: 100%;
+        min-height: 90px;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid var(--gli-silver-light);
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+        color: var(--gli-text);
+    }
+    .gli-reflection textarea:focus {
+        outline: 2px solid var(--gli-accent);
+        outline-offset: 1px;
+    }
+    .gli-word-count {
+        text-align: right;
+        font-size: 12px;
+        color: var(--gli-silver);
+        margin-top: 6px;
+    }
+
+    .gli-progress-summary {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+        font-size: 13px;
+        color: var(--gli-navy-light);
+        font-weight: 600;
+    }
+    .gli-progress-summary span.count { color: var(--gli-navy); font-weight: 700; }
+
+    .gli-cta-button {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        padding: 14px 25px;
+        background: var(--gli-navy);
+        color: var(--gli-white);
+        text-decoration: none;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.3s;
+        text-align: center;
+    }
+
+    .gli-cta-button:hover {
+        background: var(--gli-navy-light);
+    }
+
+    .gli-cta-button.completed {
+        background: var(--gli-green);
+    }
+
+    .gli-completion-msg {
+        display: none;
+        text-align: center;
+        margin-top: 18px;
+        padding: 16px;
+        background: #e6f4ea;
+        color: #137333;
+        border-radius: 8px;
+        font-size: 14px;
+        animation: fadeIn 0.4s ease;
+    }
+    .gli-completion-msg.show { display: block; }
+
+    footer.gli-footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 12px;
+        color: var(--gli-silver);
+    }
+
+    @media (max-width: 600px) {
+        .gli-content { padding: 20px; }
+        .gli-header { padding: 30px 20px; }
+        .gli-flip-card { height: 320px; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="gli-progress-track">
+    <div class="gli-progress-fill" id="gliProgressFill"></div>
+</div>
+
+<div class="gli-wrapper" id="gliWrapper">
+    <div class="gli-header">
+        <h1>Unidad 1.3</h1>
+        <p>De Knowles al Presente: Andragogía en la Era Digital</p>
+        <div class="gli-meta-bar">
+            <span class="gli-meta-chip">⏱ Lectura estimada: 20–25 min</span>
+            <span class="gli-meta-chip">📍 Diplomado GLI · Módulo 1</span>
+            <span class="gli-meta-chip">✅ 3 comprobaciones de conocimiento</span>
+        </div>
+    </div>
+
+    <div class="gli-content">
+
+        <div class="gli-intro">
+            <strong>El punto donde quedamos:</strong> En la Unidad 1.2 instalamos el marco de Malcolm Knowles: seis principios formulados en los años setenta que siguen siendo la base de cómo entendemos al aprendiz adulto. Ese marco no ha caducado —sigue siendo cierto que el adulto necesita saber el porqué, que su experiencia es un recurso, que se motiva desde adentro. Pero el mundo en el que ese adulto aprende hoy ya no es el de 1970.<br><br>
+            Esta lectura toma el cierre de la unidad anterior —"la pregunta de fondo sigue siendo la misma: qué tanto entiende esta herramienta a quien tengo enfrente"— y lo lleva un paso más allá: <strong>¿qué corrientes han emergido para responder esa pregunta con las herramientas de hoy?</strong> Vas a conocer cinco de ellas: heutagogía, neuroandragogía, conectivismo, microaprendizaje e IA aplicada a la formación de adultos.
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;">
+            <span class="tag" style="background:#e6f4ea; color:#1e8e3e; padding:5px 12px; border-radius:14px; font-size:12.5px; font-weight:600;">🧭 5 corrientes actuales</span>
+            <span class="tag" style="background:#fdf3e3; color:#b08d57; padding:5px 12px; border-radius:14px; font-size:12.5px; font-weight:600;">🃏 Flashcards de repaso</span>
+            <span class="tag" style="background:#e8eef7; color:#134074; padding:5px 12px; border-radius:14px; font-size:12.5px; font-weight:600;">🎯 Diagnóstico final personalizado</span>
+        </div>
+
+        <!-- ============ 0. POR QUÉ EVOLUCIONÓ EL MODELO ============ -->
+        <h2 class="gli-section-title first">0. Por qué el modelo tuvo que evolucionar</h2>
+        <span class="gli-eyebrow">El contexto que Knowles no pudo anticipar</span>
+        <p class="gli-body-text">
+            Knowles formuló sus seis principios observando aulas de educación continua en un mundo sin internet, sin dispositivos móviles y sin inteligencia artificial. Su modelo describe con precisión <strong>cómo</strong> se dispone un adulto a aprender, pero no anticipó —porque no podía— dos fenómenos que hoy son centrales: la velocidad a la que el conocimiento se vuelve obsoleto, y la existencia de redes y tecnologías capaces de personalizar el aprendizaje en tiempo real.
+        </p>
+        <p class="gli-body-text">
+            Estas dos fuerzas —obsolescencia acelerada y personalización tecnológica— son el hilo conductor de las cinco corrientes que vas a revisar. Ninguna reemplaza a Knowles: todas parten de sus principios y los extienden hacia preguntas que él no llegó a formular. Heutagogía extiende la autodirección (Principio 2) hasta el extremo de que el propio adulto decida <em>qué</em> aprender, no solo <em>cómo</em>. Neuroandragogía profundiza en la motivación interna (Principio 6) desde la biología del cerebro adulto. Conectivismo redefine dónde vive el conocimiento. Microaprendizaje resuelve, con formato, la disposición ligada a tareas reales (Principio 4). Y la IA aplicada convierte casi todos los principios en algo que un sistema puede ajustar automáticamente, en vez de dejarlo solo al criterio del facilitador.
+        </p>
+        <div class="gli-pullquote">
+            "Ninguna corriente nueva sustituye a Knowles. Todas son una respuesta a la misma pregunta de siempre, hecha con herramientas que él no tuvo."
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <!-- ============ 1. HEUTAGOGÍA ============ -->
+        <h2 class="gli-section-title">1. Heutagogía: el aprendizaje autodeterminado</h2>
+        <span class="gli-eyebrow">Corriente 1 de 5 · Hase &amp; Kenyon, 2000</span>
+        <p class="gli-body-text">
+            Si la andragogía es, en esencia, <strong>aprender a aprender</strong> dentro de un camino que alguien más diseñó, la heutagogía —término acuñado por los educadores australianos Stewart Hase y Chris Kenyon en el año 2000— es la capacidad del adulto para gestionar <strong>la totalidad</strong> de su propio camino de aprendizaje: no solo cómo aprende, sino qué es relevante aprender, en qué orden, y cuándo darlo por suficiente.
+        </p>
+        <p class="gli-body-text">
+            La diferencia con la autodirección de Knowles (Principio 2) es de grado, no de naturaleza. Knowles ya reconocía que el adulto quiere decidir; la heutagogía lleva esa idea hasta el punto de poner en manos del propio aprendiz la definición del contenido, no solo la ruta dentro de un contenido ya definido por otro. El énfasis se traslada del <em>contenido</em> a la <strong>capacidad de aprendizaje</strong>: la habilidad de identificar qué necesito saber, encontrarlo, validarlo y aplicarlo, incluso en ausencia de un programa formal.
+        </p>
+        <div class="gli-principle-block" style="margin-top:16px;">
+            <h4><span class="num">💡</span> Por qué importa hoy</h4>
+            <p>En un entorno profesional donde una competencia técnica puede quedar obsoleta en menos de tres años, el trabajador que dependa exclusivamente de que "alguien le enseñe" queda estructuralmente rezagado. La heutagogía es, en el fondo, la respuesta formativa a la obsolescencia acelerada: forma personas capaces de ser su propio curador de contenidos.</p>
+            <div class="contextos"><strong>En la práctica:</strong> en vez de un temario cerrado, se ofrecen recursos y un problema abierto, y se evalúa la capacidad de la persona para trazar su propio camino hacia la solución —no solo el resultado final.</div>
+        </div>
+
+        <!-- ============ 2. NEUROANDRAGOGÍA ============ -->
+        <h2 class="gli-section-title">2. Neuroandragogía</h2>
+        <span class="gli-eyebrow">Corriente 2 de 5 · La ciencia del cerebro adulto aplicada a la formación</span>
+        <p class="gli-body-text">
+            Es una de las áreas más vanguardistas del campo: integra hallazgos de la neurociencia cognitiva al diseño de experiencias formativas para adultos. Mientras Knowles describió el comportamiento observable del aprendiz adulto, la neuroandragogía pregunta <strong>qué está pasando en el cerebro</strong> mientras eso ocurre —y qué implica eso para el diseño instruccional.
+        </p>
+        <p class="gli-body-text">
+            Tres hallazgos son centrales: primero, la <strong>neuroplasticidad</strong> adulta —contrario a la creencia popular, el cerebro adulto sigue formando nuevas conexiones a lo largo de toda la vida, aunque a un ritmo distinto al de un cerebro joven. Segundo, la <strong>gestión de la carga cognitiva</strong>: el adulto que llega a una capacitación después de una jornada laboral completa tiene una capacidad de procesamiento distinta a la de un estudiante de tiempo completo, y el diseño debe respetar ese "ciclo de atención" en vez de ignorarlo. Tercero, el rol de la <strong>memoria emocional</strong>: la información asociada a una emoción significativa se consolida y se recuerda con mayor fuerza que la información neutra.
+        </p>
+        <div class="gli-principle-block" style="margin-top:16px;">
+            <h4><span class="num">💡</span> Aplicación</h4>
+            <p>En formación de liderazgo y capacitación ejecutiva —donde el público suele tener 40 años o más y agendas exigentes— diseñar sesiones más cortas, con pausas estratégicas y con al menos un momento de conexión emocional genuina (una historia real, un caso propio) suele producir mejor retención que una sesión larga y cognitivamente densa, sin importar cuán bien organizado esté el contenido.</p>
+            <div class="contextos"><strong>En la práctica:</strong> bloques de 20-25 minutos como máximo antes de una pausa activa o un cambio de formato; cerrar con una anécdota o un caso emocionalmente relevante, no con una diapositiva de resumen.</div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <!-- ============ QUIZ 1 ============ -->
+        <div class="gli-quiz-section">
+            <span class="gli-score-badge" id="scoreBadge1">0 / 5 correctas</span>
+            <h2>Comprobación rápida 1</h2>
+            <div class="gli-quiz-sub">Contexto, heutagogía y neuroandragogía</div>
+
+            <div class="gli-question" data-quiz-group="c1">
+                <p class="q-text">¿Qué relación tienen las cinco corrientes de esta unidad con el modelo de Knowles?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Parten de sus principios y los extienden hacia preguntas que él no formuló.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Lo reemplazan por completo, porque el modelo de Knowles quedó obsoleto.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Ninguna corriente sustituye a Knowles; todas responden la misma pregunta de fondo con herramientas que él no tuvo.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> El texto es explícito: estas corrientes extienden el marco de Knowles, no lo sustituyen.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c1b">
+                <p class="q-text">¿Cuál es la diferencia central entre andragogía y heutagogía?</p>
+                <div class="gli-quiz-label" data-correct="false">A) La heutagogía es solo aprendizaje en línea; la andragogía es solo presencial.</div>
+                <div class="gli-quiz-label" data-correct="true">B) La andragogía se centra en cómo aprender dentro de un camino dado; la heutagogía pone también el "qué aprender" en manos del propio aprendiz.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Es una diferencia de grado en la autodirección, no de modalidad o canal.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> Ninguna de las dos corrientes se define por su modalidad (presencial u online), sino por quién decide el contenido.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c1c">
+                <p class="q-text">Según la heutagogía, ¿por qué es valioso que un profesional sea "su propio curador de contenidos"?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Porque el conocimiento técnico se vuelve obsoleto muy rápido y no siempre habrá alguien que le enseñe a tiempo.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Porque así se elimina la necesidad de tener facilitadores en las organizaciones.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Es una respuesta a la obsolescencia acelerada del conocimiento, no un intento de prescindir de los facilitadores.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> La heutagogía no busca eliminar al facilitador, sino formar personas capaces de seguir aprendiendo sin depender exclusivamente de él.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c1d">
+                <p class="q-text">¿Qué es la neuroplasticidad adulta, según lo revisado?</p>
+                <div class="gli-quiz-label" data-correct="false">A) La creencia de que el cerebro adulto deja de formar conexiones nuevas.</div>
+                <div class="gli-quiz-label" data-correct="true">B) La capacidad del cerebro adulto de seguir formando nuevas conexiones a lo largo de toda la vida.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Contrario al mito popular, esa capacidad no desaparece con la edad, aunque cambia su ritmo.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> Es justo lo contrario: la neuroplasticidad confirma que el cerebro adulto sigue siendo capaz de aprender y cambiar.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c1e">
+                <p class="q-text">¿Por qué la memoria emocional es relevante para diseñar formación ejecutiva?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Porque la información asociada a una emoción significativa se consolida y se recuerda con más fuerza.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Porque los ejecutivos aprenden exclusivamente a través de emociones, sin necesidad de contenido técnico.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> No sustituye al contenido técnico: lo ayuda a consolidarse en la memoria de largo plazo.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> La emoción es un mecanismo de consolidación, no un sustituto del contenido mismo.</div>
+            </div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <!-- ============ 3. CONECTIVISMO ============ -->
+        <h2 class="gli-section-title">3. Aprendizaje social y conectivismo</h2>
+        <span class="gli-eyebrow">Corriente 3 de 5 · George Siemens y Stephen Downes, 2005</span>
+        <p class="gli-body-text">
+            El conectivismo, formulado por George Siemens y Stephen Downes a mediados de la década de 2000, parte de una premisa incómoda para cualquier modelo educativo tradicional: el conocimiento no reside únicamente en el individuo ni en el docente, sino distribuido en una <strong>red</strong> de personas, fuentes y conexiones. Aprender, bajo esta lógica, es en buena medida <em>saber dónde encontrar y cómo conectar</em> la información relevante, no solo almacenarla en la memoria propia.
+        </p>
+        <p class="gli-body-text">
+            El adulto moderno rara vez aprende de forma aislada: lo hace a través de comunidades de práctica, redes profesionales, foros especializados y grupos de intercambio entre pares. La "red" funciona, en muchos sentidos, como un mentor distribuido y disponible en todo momento.
+        </p>
+        <div class="gli-principle-block" style="margin-top:16px;">
+            <h4><span class="num">💡</span> El nuevo rol del facilitador</h4>
+            <p>Bajo el conectivismo, el facilitador deja de ser la fuente única de conocimiento —rol que, de todos modos, ya era cuestionable bajo la propia andragogía de Knowles— para convertirse en un <strong>"conector"</strong>: alguien que ayuda al adulto a navegar la incertidumbre de la información disponible, a identificar fuentes confiables y a tejer relaciones entre ideas dispersas.</p>
+            <div class="contextos"><strong>En la práctica:</strong> incorporar espacios de intercambio entre participantes (no solo entre facilitador y grupo), y dedicar tiempo explícito a enseñar a validar fuentes, no solo a consumir contenido.</div>
+        </div>
+
+        <!-- ============ 4. MICROAPRENDIZAJE ============ -->
+        <h2 class="gli-section-title">4. Microaprendizaje y aprendizaje "just-in-time"</h2>
+        <span class="gli-eyebrow">Corriente 4 de 5 · La respuesta formativa a la falta de tiempo</span>
+        <p class="gli-body-text">
+            Más allá de lo que Knowles describió sobre la motivación adulta, la práctica actual reconoce una barrera muy concreta que él apenas mencionó: la <strong>falta de tiempo</strong>. El microaprendizaje responde fragmentando los contenidos extensos en unidades breves —típicamente de cinco a diez minutos— optimizadas para consumirse en un dispositivo móvil, entre una reunión y otra.
+        </p>
+        <p class="gli-body-text">
+            Su variante más estratégica es el aprendizaje <strong>just-in-time</strong>: en vez de "por si acaso" —es decir, entregado con anticipación por si algún día se necesita—, el contenido se entrega exactamente en el momento en que la persona enfrenta el problema que ese contenido resuelve. Un tutorial breve consultado justo antes de ejecutar un proceso técnico, o un asistente de inteligencia artificial consultado en el momento exacto de la duda, son ejemplos característicos.
+        </p>
+        <div class="gli-principle-block" style="margin-top:16px;">
+            <h4><span class="num">💡</span> No es solo "acortar"</h4>
+            <p>Un error frecuente es pensar que microaprendizaje es simplemente tomar un contenido largo y cortarlo en pedazos. En realidad implica un rediseño completo: cada unidad breve debe estar centrada en <strong>una sola idea accionable</strong>, con su propio objetivo claro, no ser un fragmento arbitrario de algo más extenso.</p>
+            <div class="contextos"><strong>En la práctica:</strong> antes de fragmentar un contenido largo, preguntarse: ¿cuál es la única acción que la persona debe poder ejecutar después de estos cinco minutos?</div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <!-- ============ QUIZ 2 ============ -->
+        <div class="gli-quiz-section">
+            <span class="gli-score-badge" id="scoreBadge2">0 / 5 correctas</span>
+            <h2>Comprobación rápida 2</h2>
+            <div class="gli-quiz-sub">Conectivismo y microaprendizaje</div>
+
+            <div class="gli-question" data-quiz-group="c2a">
+                <p class="q-text">Según el conectivismo de Siemens y Downes, ¿dónde reside principalmente el conocimiento?</p>
+                <div class="gli-quiz-label" data-correct="false">A) Únicamente en la memoria individual del aprendiz.</div>
+                <div class="gli-quiz-label" data-correct="true">B) Distribuido en una red de personas, fuentes y conexiones.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Esa es la premisa central del conectivismo: el conocimiento vive en la red, no solo en el individuo.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> Justamente lo que propone el conectivismo es que el conocimiento no está aislado en la memoria de una sola persona.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c2b">
+                <p class="q-text">Bajo el conectivismo, ¿cómo cambia el rol del facilitador?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Pasa de ser la fuente única de conocimiento a ser un "conector" que ayuda a navegar la información disponible.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Desaparece por completo, porque la red sustituye cualquier necesidad de facilitación.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> El facilitador sigue siendo necesario, pero con un rol distinto: ayudar a validar y conectar información.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> El conectivismo redefine el rol del facilitador; no propone eliminarlo.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c2c">
+                <p class="q-text">¿Qué caracteriza al aprendizaje "just-in-time" frente al enfoque tradicional "por si acaso"?</p>
+                <div class="gli-quiz-label" data-correct="true">A) El contenido se entrega en el momento exacto en que la persona enfrenta el problema que resuelve.</div>
+                <div class="gli-quiz-label" data-correct="false">B) El contenido se entrega con mucha anticipación, cubriendo todos los escenarios posibles.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Esa sincronización con la necesidad real es justamente lo que lo distingue del enfoque "por si acaso".</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> Eso describe mejor el enfoque tradicional que el microaprendizaje busca superar.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c2d">
+                <p class="q-text">¿Cuál es el error más común al intentar aplicar microaprendizaje?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Pensar que basta con cortar un contenido largo en fragmentos arbitrarios, sin rediseñarlo.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Hacer que cada unidad breve tenga una sola idea accionable con objetivo claro.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Fragmentar sin rediseñar es el error típico; cada micro-unidad necesita su propio objetivo, no ser un recorte cualquiera.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> Esa opción describe justamente la forma correcta de diseñar microaprendizaje, no el error.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c2e">
+                <p class="q-text">¿Qué tienen en común el microaprendizaje y el conectivismo como respuesta a la realidad actual del adulto?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Ambos reconocen limitaciones que Knowles no abordó directamente: la falta de tiempo y la naturaleza distribuida del conocimiento.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Ambos afirman que la teoría de Knowles ya no aplica en ningún contexto actual.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Extienden el marco de Knowles hacia problemas que él no llegó a formular explícitamente.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> Ninguna corriente revisada en esta unidad plantea que el modelo de Knowles dejó de aplicar.</div>
+            </div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <!-- ============ 5. IA ============ -->
+        <h2 class="gli-section-title">5. Andragogía basada en inteligencia artificial</h2>
+        <span class="gli-eyebrow">Corriente 5 de 5 · La frontera actual</span>
+        <p class="gli-body-text">
+            La inteligencia artificial es, hoy, la frontera de todo lo anterior. Donde Knowles solo pudo imaginar la personalización —ajustar el ritmo y el enfoque a cada adulto según su experiencia y sus necesidades—, los sistemas actuales de <strong>learning analytics</strong> pueden ajustar en tiempo real la dificultad de un material según el desempeño real de la persona, sesión a sesión.
+        </p>
+        <p class="gli-body-text">
+            Más allá del ajuste automático de contenido, la IA está empezando a operar como una suerte de <strong>tutor personal</strong>: agentes capaces de sostener simulaciones realistas, plantear preguntas de estilo socrático que obligan a razonar en voz alta, y ofrecer retroalimentación inmediata sin la carga social que a veces implica ser evaluado frente a pares o a un instructor humano —una fuente de ansiedad nada trivial en la formación de adultos.
+        </p>
+        <div class="gli-principle-block" style="margin-top:16px;">
+            <h4><span class="num">💡</span> Un matiz importante</h4>
+            <p>La evidencia y la práctica actual coinciden en un punto: la IA amplifica el diseño instruccional, pero no sustituye el criterio humano para diseñarlo. Los sistemas más efectivos son los que se usan como herramienta dentro de un diseño pensado por un facilitador que entiende los seis principios de Knowles y las corrientes de esta unidad —no como reemplazo de ese facilitador.</p>
+            <div class="contextos"><strong>En la práctica:</strong> usar simulaciones o tutores de IA para practicar en privado antes de una evaluación grupal, reduciendo la ansiedad inicial sin eliminar la validación humana final.</div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <h3 style="color:var(--gli-navy); font-size:17px; margin-bottom:14px;">🃏 Herramienta de repaso: las cinco corrientes</h3>
+        <p class="gli-body-text" style="margin-bottom:20px;">Toca o pasa el cursor sobre cada tarjeta para repasar la corriente en una frase y un ejemplo aplicado.</p>
+
+        <div class="gli-grid">
+            <div class="gli-flip-card">
+                <div class="gli-flip-card-inner">
+                    <div class="gli-flip-card-front">
+                        <div class="icon">🧭</div>
+                        <h3>1. Heutagogía</h3>
+                        <span>Descubrir</span>
+                    </div>
+                    <div class="gli-flip-card-back">
+                        <h4>Aprendizaje autodeterminado</h4>
+                        <p>El propio adulto decide qué es relevante aprender, no solo cómo aprenderlo.</p>
+                        <div class="example"><strong>Ejemplo:</strong> Un profesional diseña su propia ruta de aprendizaje sobre una herramienta nueva, sin esperar un curso formal que la cubra.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gli-flip-card">
+                <div class="gli-flip-card-inner">
+                    <div class="gli-flip-card-front">
+                        <div class="icon">🧠</div>
+                        <h3>2. Neuroandragogía</h3>
+                        <span>Descubrir</span>
+                    </div>
+                    <div class="gli-flip-card-back">
+                        <h4>Cerebro adulto</h4>
+                        <p>Diseña considerando neuroplasticidad, carga cognitiva y memoria emocional.</p>
+                        <div class="example"><strong>Ejemplo:</strong> Cerrar una capacitación ejecutiva con un caso emocionalmente relevante en vez de una diapositiva de resumen.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gli-flip-card">
+                <div class="gli-flip-card-inner">
+                    <div class="gli-flip-card-front">
+                        <div class="icon">🌐</div>
+                        <h3>3. Conectivismo</h3>
+                        <span>Descubrir</span>
+                    </div>
+                    <div class="gli-flip-card-back">
+                        <h4>Conocimiento en red</h4>
+                        <p>El conocimiento vive distribuido entre personas y fuentes, no solo en un individuo.</p>
+                        <div class="example"><strong>Ejemplo:</strong> Una comunidad de práctica profesional donde los pares resuelven dudas técnicas entre sí, en tiempo real.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gli-flip-card">
+                <div class="gli-flip-card-inner">
+                    <div class="gli-flip-card-front">
+                        <div class="icon">⏱️</div>
+                        <h3>4. Microaprendizaje</h3>
+                        <span>Descubrir</span>
+                    </div>
+                    <div class="gli-flip-card-back">
+                        <h4>Just-in-time</h4>
+                        <p>Contenido breve, entregado justo cuando se necesita para resolver un problema real.</p>
+                        <div class="example"><strong>Ejemplo:</strong> Un tutorial de 5 minutos consultado justo antes de ejecutar un proceso técnico nuevo.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gli-flip-card">
+                <div class="gli-flip-card-inner">
+                    <div class="gli-flip-card-front">
+                        <div class="icon">🤖</div>
+                        <h3>5. IA aplicada</h3>
+                        <span>Descubrir</span>
+                    </div>
+                    <div class="gli-flip-card-back">
+                        <h4>Personalización radical</h4>
+                        <p>Ajusta dificultad en tiempo real y ofrece simulaciones o feedback sin ansiedad social.</p>
+                        <div class="example"><strong>Ejemplo:</strong> Practicar una negociación difícil con un agente de IA antes de hacerlo frente al equipo real.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="gli-hint">💡 En pantallas táctiles, toca la tarjeta para voltearla.</div>
+
+        <!-- ============ TABLA COMPARATIVA ============ -->
+        <h2 class="gli-section-title">6. Del modelo clásico a las corrientes actuales</h2>
+        <p class="gli-body-text">Esta tabla resume cómo cada corriente actual extiende —no reemplaza— una dimensión del modelo original de Knowles.</p>
+        <div class="gli-table-wrapper">
+            <table class="gli-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">Modelo clásico (Knowles, 1970)</th>
+                        <th style="width: 50%;">Extensión actual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>El facilitador diseña la ruta; el adulto elige dentro de ella</td>
+                        <td class="highlight-cell">Heutagogía: el adulto también decide qué es relevante aprender</td>
+                    </tr>
+                    <tr>
+                        <td>La motivación interna sostiene el aprendizaje en el tiempo</td>
+                        <td class="highlight-cell">Neuroandragogía: explica esa motivación desde la biología del cerebro adulto</td>
+                    </tr>
+                    <tr>
+                        <td>El conocimiento se transmite del facilitador al aprendiz</td>
+                        <td class="highlight-cell">Conectivismo: el conocimiento vive distribuido en una red de personas y fuentes</td>
+                    </tr>
+                    <tr>
+                        <td>El contenido se entrega cuando se conecta con una tarea real</td>
+                        <td class="highlight-cell">Microaprendizaje: fragmenta y sincroniza ese contenido al minuto exacto de la necesidad</td>
+                    </tr>
+                    <tr>
+                        <td>La experiencia previa de cada adulto es distinta y debe respetarse</td>
+                        <td class="highlight-cell">IA aplicada: ajusta el material automáticamente según el desempeño individual</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ============ MITOS ============ -->
+        <h2 class="gli-section-title">7. Cuatro mitos sobre estas corrientes</h2>
+        <span class="gli-eyebrow">Errores comunes al adoptarlas sin criterio</span>
+        <p class="gli-body-text">Igual que ocurría con la andragogía clásica, estas corrientes se prestan a interpretaciones superficiales. Toca "Ver la realidad" en cada tarjeta.</p>
+        <div class="gli-myth-grid">
+            <div class="gli-myth-card">
+                <span class="myth-tag">Mito</span>
+                <p>"La inteligencia artificial va a reemplazar al facilitador humano."</p>
+                <button class="gli-myth-reveal-btn" onclick="this.closest('.gli-myth-card').classList.add('revealed')">Ver la realidad →</button>
+                <div class="gli-myth-reality">
+                    <span class="real-tag">Realidad</span>
+                    <p>La IA amplifica un buen diseño instruccional, no lo sustituye. Los sistemas más efectivos funcionan como herramienta dentro de un diseño pensado por un facilitador, no como reemplazo de su criterio.</p>
+                </div>
+            </div>
+            <div class="gli-myth-card">
+                <span class="myth-tag">Mito</span>
+                <p>"Microaprendizaje es simplemente cortar un contenido largo en pedazos más cortos."</p>
+                <button class="gli-myth-reveal-btn" onclick="this.closest('.gli-myth-card').classList.add('revealed')">Ver la realidad →</button>
+                <div class="gli-myth-reality">
+                    <span class="real-tag">Realidad</span>
+                    <p>Implica un rediseño completo: cada unidad breve necesita su propia idea accionable y su propio objetivo, no ser un fragmento arbitrario de algo más extenso.</p>
+                </div>
+            </div>
+            <div class="gli-myth-card">
+                <span class="myth-tag">Mito</span>
+                <p>"Heutagogía significa que el facilitador ya no aporta nada al proceso."</p>
+                <button class="gli-myth-reveal-btn" onclick="this.closest('.gli-myth-card').classList.add('revealed')">Ver la realidad →</button>
+                <div class="gli-myth-reality">
+                    <span class="real-tag">Realidad</span>
+                    <p>El facilitador sigue siendo indispensable: diseña el entorno, cura los recursos disponibles y acompaña el proceso, aunque ya no fije un contenido único y cerrado.</p>
+                </div>
+            </div>
+            <div class="gli-myth-card">
+                <span class="myth-tag">Mito</span>
+                <p>"Conectivismo es aprender de redes sociales sin ningún criterio de por medio."</p>
+                <button class="gli-myth-reveal-btn" onclick="this.closest('.gli-myth-card').classList.add('revealed')">Ver la realidad →</button>
+                <div class="gli-myth-reality">
+                    <span class="real-tag">Realidad</span>
+                    <p>Exige, si acaso, más criterio que antes: validar fuentes, contrastar información y tejer conexiones confiables entre ideas dispersas, no consumir contenido sin filtro.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <!-- ============ QUIZ 3 ============ -->
+        <div class="gli-quiz-section">
+            <span class="gli-score-badge" id="scoreBadge3">0 / 5 correctas</span>
+            <h2>Comprobación final 3</h2>
+            <div class="gli-quiz-sub">IA aplicada, mitos y síntesis</div>
+
+            <div class="gli-question" data-quiz-group="c3a">
+                <p class="q-text">¿Qué permite el "learning analytics" en la formación basada en IA?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Ajustar en tiempo real la dificultad del material según el desempeño real de la persona.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Eliminar por completo la necesidad de evaluar el desempeño de la persona.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Es personalización en tiempo real, no ausencia de evaluación.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> El learning analytics depende justamente de observar el desempeño para ajustar el material.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c3b">
+                <p class="q-text">¿Por qué un agente de IA puede reducir la ansiedad de evaluación en un adulto?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Porque permite practicar y recibir feedback inmediato sin la carga social de ser evaluado frente a pares o instructores.</div>
+                <div class="gli-quiz-label" data-correct="false">B) Porque elimina cualquier forma de evaluación en el proceso de aprendizaje.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Reduce la carga social del error, no la evaluación en sí misma.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> El texto no plantea eliminar la evaluación, sino quitarle la carga social inmediata durante la práctica.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c3c">
+                <p class="q-text">Un facilitador cree que, al incorporar IA, ya no necesita diseñar la experiencia formativa. ¿Qué mito está cometiendo?</p>
+                <div class="gli-quiz-label" data-correct="true">A) Confunde la IA como amplificador del diseño instruccional con un sustituto de ese diseño.</div>
+                <div class="gli-quiz-label" data-correct="false">B) No comete ningún mito: la IA efectivamente sustituye el criterio humano de diseño.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> La IA amplifica un diseño ya pensado por un facilitador; no lo reemplaza.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No es así.</strong> El texto es explícito: la IA amplifica el diseño instruccional, no lo sustituye.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c3d">
+                <p class="q-text">¿Cuál de estas afirmaciones describe mejor la relación entre las cinco corrientes de esta unidad y los seis principios de Knowles?</p>
+                <div class="gli-quiz-label" data-correct="false">A) Son dos marcos completamente independientes que no se relacionan entre sí.</div>
+                <div class="gli-quiz-label" data-correct="true">B) Cada corriente extiende una dimensión específica de los principios de Knowles hacia el contexto actual.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Por ejemplo, la heutagogía extiende la autodirección y la neuroandragogía profundiza en la motivación interna.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> La tabla comparativa de esta unidad muestra justamente cómo cada corriente conecta con un principio específico de Knowles.</div>
+            </div>
+
+            <div class="gli-question" data-quiz-group="c3e">
+                <p class="q-text">Según esta unidad, ¿cuáles son las dos fuerzas que explican por qué el modelo de formación de adultos tuvo que evolucionar desde los años setenta?</p>
+                <div class="gli-quiz-label" data-correct="true">A) La obsolescencia acelerada del conocimiento y la aparición de tecnologías de personalización en tiempo real.</div>
+                <div class="gli-quiz-label" data-correct="false">B) La desaparición completa de la motivación interna y la necesidad de certificaciones más largas.</div>
+                <div class="gli-feedback correct" data-fb="true"><strong>Correcto.</strong> Son esas dos fuerzas —velocidad de obsolescencia y tecnología personalizable— el hilo conductor de las cinco corrientes.</div>
+                <div class="gli-feedback incorrect" data-fb="false"><strong>No exactamente.</strong> La motivación interna sigue vigente según Knowles; el texto no plantea su desaparición.</div>
+            </div>
+        </div>
+
+        <div class="divider" style="height:1px; background:var(--gli-silver-light); margin:30px 0;"></div>
+
+        <h2 class="gli-section-title">8. Antes de continuar</h2>
+        <p class="gli-body-text">
+            Las cinco corrientes que revisaste no son un catálogo de modas pasajeras: son evidencia de que el campo de la formación de adultos sigue vivo, sigue investigando y sigue respondiendo la misma pregunta de fondo que abrió la Unidad 1.2 —"¿a quién tengo enfrente, y cómo aprende esa persona?"— con las herramientas de cada época. En las siguientes unidades del diplomado vas a ver cómo estas corrientes se traducen en decisiones concretas de plataforma, formato y evaluación.
+        </p>
+
+        <!-- ============ CTA FINAL INTERACTIVO ============ -->
+        <div class="gli-cta">
+            <h3>Tu mapa de adopción de tendencias</h3>
+            <p class="lead">Selecciona la corriente que más te gustaría incorporar primero en tu práctica. Puedes explorar más de una.</p>
+
+            <div class="gli-diag-buttons" id="diagButtons">
+                <button class="gli-diag-btn" data-principle="1">🧭 Heutagogía</button>
+                <button class="gli-diag-btn" data-principle="2">🧠 Neuroandragogía</button>
+                <button class="gli-diag-btn" data-principle="3">🌐 Conectivismo</button>
+                <button class="gli-diag-btn" data-principle="4">⏱️ Microaprendizaje</button>
+                <button class="gli-diag-btn" data-principle="5">🤖 IA aplicada</button>
+            </div>
+
+            <p class="gli-diag-placeholder" id="diagPlaceholder">👆 Elige una corriente para ver una recomendación aplicada a tu práctica.</p>
+
+            <div class="gli-diag-panel" data-panel="1">
+                <h4>Acción sugerida · Heutagogía</h4>
+                <p>En tu próximo diseño, sustituye un temario cerrado por un problema abierto y una lista de recursos disponibles. Evalúa el camino que la persona trazó, no solo el resultado final.</p>
+            </div>
+            <div class="gli-diag-panel" data-panel="2">
+                <h4>Acción sugerida · Neuroandragogía</h4>
+                <p>Divide tu próxima sesión en bloques de máximo 20-25 minutos, con una pausa activa entre ellos, y cierra con una historia o caso emocionalmente relevante en vez de una diapositiva de resumen.</p>
+            </div>
+            <div class="gli-diag-panel" data-panel="3">
+                <h4>Acción sugerida · Conectivismo</h4>
+                <p>Incorpora un espacio explícito de intercambio entre participantes —no solo entre tú y el grupo— y dedica unos minutos a enseñar cómo validar una fuente de información.</p>
+            </div>
+            <div class="gli-diag-panel" data-panel="4">
+                <h4>Acción sugerida · Microaprendizaje</h4>
+                <p>Toma tu contenido más largo y pregúntate: ¿cuál es la única acción que la persona debe poder ejecutar después de cinco minutos? Rediseña una unidad breve a partir de esa respuesta.</p>
+            </div>
+            <div class="gli-diag-panel" data-panel="5">
+                <h4>Acción sugerida · IA aplicada</h4>
+                <p>Identifica un momento de tu proceso formativo donde el adulto suele sentir ansiedad de evaluación, y explora si una simulación o práctica previa con IA podría reducir esa carga antes de la evaluación real.</p>
+            </div>
+
+            <div class="gli-progress-summary">
+                <span>Corrientes exploradas: <span class="count" id="principlesVisitedCount">0</span> / 5</span>
+                <span>Puntaje total del módulo: <span class="count" id="totalScoreDisplay">0</span> / 15</span>
+            </div>
+
+            <div class="gli-reflection">
+                <label for="reflectionText">Tu compromiso: ¿cuál de estas cinco corrientes vas a probar primero, y en qué sesión concreta?</label>
+                <textarea id="reflectionText" placeholder="Escribe aquí tu reflexión..."></textarea>
+                <div class="gli-word-count"><span id="wordCount">0</span> palabras</div>
+            </div>
+
+            <button class="gli-cta-button" id="completeBtn">Marcar lectura como completada</button>
+            <div style="text-align:center; font-size:11px; color:var(--gli-silver); margin-top:10px; line-height:1.6;">Este resumen es un registro personal dentro de esta sesión del navegador, no un reporte oficial de progreso en Moodle.</div>
+            <div class="gli-completion-msg" id="completionMsg"></div>
+        </div>
+
+    </div>
+
+    <footer class="gli-footer">
+        GLI · Diplomado en Formación de Formadores · Unidad 1.3 · Fuentes: Hase &amp; Kenyon (2000), Siemens &amp; Downes (2005), literatura contemporánea en neurociencia cognitiva y learning analytics.
+    </footer>
+</div>
+
+<script>
+(function() {
+    // ---- Barra de progreso de lectura ----
+    var fill = document.getElementById('gliProgressFill');
+    function updateProgress() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        fill.style.width = Math.min(pct, 100) + '%';
+    }
+    window.addEventListener('scroll', updateProgress);
+    updateProgress();
+
+    // ---- Acordeón de contextos de aplicación ----
+    window.gliToggleContext = function(headEl) {
+        var item = headEl.closest('.gli-context-item');
+        var wasOpen = item.classList.contains('open');
+        document.querySelectorAll('#gliContextAccordion .gli-context-item').forEach(function(i) {
+            i.classList.remove('open');
+        });
+        if (!wasOpen) item.classList.add('open');
+    };
+
+    // ---- Flip cards: soporte táctil (click además de hover) ----
+    document.querySelectorAll('.gli-flip-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+            card.classList.toggle('flipped');
+        });
+    });
+
+    // ---- Sistema de quizzes ----
+    var totalCorrectAnswered = 0; // cuenta preguntas contestadas correctamente (para score global)
+    var scoreBadges = {
+        c1: { el: document.getElementById('scoreBadge1'), total: 5, correct: 0 },
+        c2: { el: document.getElementById('scoreBadge2'), total: 5, correct: 0 },
+        c3: { el: document.getElementById('scoreBadge3'), total: 5, correct: 0 }
+    };
+
+    function groupPrefix(name) {
+        if (name.indexOf('c1') === 0) return 'c1';
+        if (name.indexOf('c2') === 0) return 'c2';
+        if (name.indexOf('c3') === 0) return 'c3';
+        return null;
+    }
+
+    function updateTotalScore() {
+        var total = scoreBadges.c1.correct + scoreBadges.c2.correct + scoreBadges.c3.correct;
+        document.getElementById('totalScoreDisplay').textContent = total;
+    }
+
+    document.querySelectorAll('.gli-question').forEach(function(question) {
+        var groupName = question.getAttribute('data-quiz-group');
+        var prefix = groupPrefix(groupName);
+        var labels = question.querySelectorAll('.gli-quiz-label');
+        var answered = false;
+
+        labels.forEach(function(label) {
+            label.addEventListener('click', function() {
+                if (answered) return;
+                answered = true;
+
+                var isCorrect = label.getAttribute('data-correct') === 'true';
+
+                labels.forEach(function(l) {
+                    l.classList.add('disabled');
+                    if (l.getAttribute('data-correct') === 'true') {
+                        l.classList.add('correct');
+                    }
+                });
+                if (!isCorrect) {
+                    label.classList.add('incorrect');
+                }
+
+                var fb = question.querySelector('.gli-feedback[data-fb="' + isCorrect + '"]');
+                if (fb) fb.classList.add('show');
+
+                if (isCorrect && prefix) {
+                    scoreBadges[prefix].correct++;
+                    scoreBadges[prefix].el.textContent = scoreBadges[prefix].correct + ' / ' + scoreBadges[prefix].total + ' correctas';
+                    updateTotalScore();
+                } else if (prefix) {
+                    scoreBadges[prefix].el.textContent = scoreBadges[prefix].correct + ' / ' + scoreBadges[prefix].total + ' correctas';
+                }
+            });
+        });
+    });
+
+    // ---- CTA interactivo: selector de principios ----
+    var diagButtons = document.querySelectorAll('.gli-diag-btn');
+    var diagPanels = document.querySelectorAll('.gli-diag-panel');
+    var placeholder = document.getElementById('diagPlaceholder');
+    var visited = {};
+
+    diagButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var p = btn.getAttribute('data-principle');
+
+            diagButtons.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            diagPanels.forEach(function(panel) { panel.classList.remove('show'); });
+            var targetPanel = document.querySelector('.gli-diag-panel[data-panel="' + p + '"]');
+            if (targetPanel) targetPanel.classList.add('show');
+
+            placeholder.style.display = 'none';
+
+            if (!visited[p]) {
+                visited[p] = true;
+                btn.classList.add('visited');
+                var count = Object.keys(visited).length;
+                document.getElementById('principlesVisitedCount').textContent = count;
+            }
+        });
+    });
+
+    // ---- Contador de palabras en reflexión ----
+    var textarea = document.getElementById('reflectionText');
+    var wordCountEl = document.getElementById('wordCount');
+    textarea.addEventListener('input', function() {
+        var words = textarea.value.trim().length > 0 ? textarea.value.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words;
+    });
+
+    // ---- Botón de completar lectura ----
+    var completeBtn = document.getElementById('completeBtn');
+    var completionMsg = document.getElementById('completionMsg');
+    var isCompleted = false;
+
+    completeBtn.addEventListener('click', function() {
+        if (isCompleted) return;
+        isCompleted = true;
+
+        var total = scoreBadges.c1.correct + scoreBadges.c2.correct + scoreBadges.c3.correct;
+        var visitedCount = Object.keys(visited).length;
+        var now = new Date();
+        var timeStr = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        completeBtn.textContent = '✓ Lectura completada';
+        completeBtn.classList.add('completed');
+
+        completionMsg.innerHTML = '<strong>¡Registro guardado en esta sesión!</strong><br>' +
+            'Puntaje del módulo: ' + total + ' / 15 comprobaciones correctas.<br>' +
+            'Corrientes exploradas en tu plan de acción: ' + visitedCount + ' / 5.<br>' +
+            'Fecha: ' + timeStr + '.';
+        completionMsg.classList.add('show');
+    });
+})();
+
+</script>
+
+</body>
+</html>
